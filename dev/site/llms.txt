@@ -30,6 +30,7 @@ O preço é fechado e combinado antes do início, conforme o que o negócio prec
 
 - [Celip](https://celip.com.br)
 - [Sessão Estratégica](https://sessaoestrategica.com.br)
+- [Vasconcelos & Prado Advogados](https://julianunesdesign.com.br/vasconcelos-prado/): projeto conceito de site institucional para escritório de advocacia, com áreas de atuação, equipe, perguntas frequentes, botão de WhatsApp e versão para celular. O escritório e os dados de contato são fictícios.
 
 ## Contato
 
