@@ -2355,6 +2355,20 @@ body .nav .wrap,body .nav.scrolled .wrap{background:#fff!important;-webkit-backd
   .ux-car .ux-copy p{font-size:16px}
 }
 
+/* card Google + IA: resultado fixo no lugar (sem subir voando) e chat sem cobrir o resultado */
+.ux-res.hl{animation:uxHl 6s ease-in-out infinite}
+@keyframes uxHl{0%,35%{box-shadow:0 0 0 0 rgba(196,20,106,0);opacity:.55}50%,100%{box-shadow:0 0 0 2px var(--magenta),0 14px 30px -16px rgba(196,20,106,.6);opacity:1}}
+.ux-a2-results .ux-res:last-child{display:none}
+.ux-a2-ai p{overflow:hidden}
+@media(max-width:900px){
+  #ux-p1 .ux-art{min-height:372px}
+  .ux-a2-search{top:5%}
+  .ux-a2-results{top:21%}
+  .ux-a2-ai{left:7%;right:7%;width:auto;bottom:5%}
+  /* portfólio sem esmaecer nas laterais */
+  .pf-rail{-webkit-mask-image:none;mask-image:none}
+}
+
 /* ===== COMO FUNCIONA claro, cards que se expandem ===== */
 body #processo{background:linear-gradient(180deg,#fdf3f6,#fff);color:var(--ink)}
 body #processo::after{display:none}
