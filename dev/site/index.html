@@ -25,40 +25,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- Dados estruturados: Pessoa + Serviço profissional -->
-<script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://julianunesdesign.com.br/#site",
+      "url": "https://julianunesdesign.com.br/",
+      "name": "Julia Nunes Web Design",
+      "inLanguage": "pt-BR",
+      "publisher": {"@id": "https://julianunesdesign.com.br/#julia"}
+    },
     {
       "@type": "Person",
       "@id": "https://julianunesdesign.com.br/#julia",
       "name": "Julia Nunes",
       "jobTitle": "Web designer",
-      "description": "Web designer que cria sites e sistemas com IA para empresas: clínicas, consultórios, escritórios e negócios locais.",
+      "description": "Web designer em Piracicaba que cria sites e sistemas com IA para empresas: clínicas, consultórios, escritórios e negócios locais.",
       "url": "https://julianunesdesign.com.br/",
       "image": "https://julianunesdesign.com.br/img/julia-hero.jpg",
-      "sameAs": ["https://www.instagram.com/julianunes.br/", "https://www.linkedin.com/in/[seu-linkedin]"],
-      "knowsAbout": ["Criação de sites", "Web design", "UI/UX", "SEO", "GEO", "Sites otimizados para IA"]
+      "address": {"@type": "PostalAddress", "addressLocality": "Piracicaba", "addressRegion": "SP", "addressCountry": "BR"},
+      "sameAs": ["https://www.instagram.com/julianunes.br/"],
+      "knowsAbout": ["Criação de sites", "Web design", "UI/UX", "SEO", "GEO", "Sites otimizados para IA", "Sistemas com IA"]
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://julianunesdesign.com.br/#servico",
-      "name": "Julia Nunes · Web designer",
-      "description": "Criação de sites para empresas, otimizados para Google (SEO) e para IAs (GEO).",
+      "name": "Julia Nunes Web Design",
+      "description": "Criação de sites para empresas, otimizados para o Google (SEO) e para as IAs (GEO). Sites para médicos, dentistas, advogados, psicólogos, nutricionistas, fisioterapeutas, clínicas, escritórios e empresas.",
       "url": "https://julianunesdesign.com.br/",
+      "image": "https://julianunesdesign.com.br/img/og-image.jpg",
+      "logo": "https://julianunesdesign.com.br/favicon.svg",
       "founder": {"@id": "https://julianunesdesign.com.br/#julia"},
-      "areaServed": "BR",
-      "address": {"@type": "PostalAddress", "addressLocality": "Piracicaba", "addressRegion": "SP", "addressCountry": "BR"},
       "telephone": "+55 19 98908-0803",
+      "sameAs": ["https://www.instagram.com/julianunes.br/"],
+      "address": {"@type": "PostalAddress", "addressLocality": "Piracicaba", "addressRegion": "SP", "addressCountry": "BR"},
+      "areaServed": [
+        {"@type": "City", "name": "Piracicaba"},
+        {"@type": "Country", "name": "Brasil"}
+      ],
+      "availableLanguage": "pt-BR",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+55 19 98908-0803",
+        "availableLanguage": "pt-BR"
+      },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Serviços",
         "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sites + IA (otimizados para Google e IAs)"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Site institucional"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Página de captação"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas com IA"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manutenção mensal de site"}}
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sites + IA (otimizados para Google e IAs)", "description": "Site com textos claros e estrutura que o Google entende e que as IAs conseguem citar."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Site institucional", "description": "Apresentação completa com serviços, sobre, localização e contato."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Página de captação", "description": "Página focada em um serviço para gerar contatos no WhatsApp."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas com IA", "description": "Sistemas sob medida para o negócio."}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://julianunesdesign.com.br/catalogo-digital/#servico"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manutenção mensal de site", "description": "Atualizações do site sob demanda: horários, preços, serviços novos."}}
         ]
       }
     }
