@@ -1224,13 +1224,6 @@ h2.wsplit.win-in .wi{transform:none}
 #processo .wrap>h2{max-width:20ch}
 @media(max-width:760px){.sys-more{display:none}.fpanel.k4 p{-webkit-line-clamp:unset;display:block}.fpanel.k4 .sys-list{margin-top:18px}}
 
-/* avatar no cabeçalho (celular) */
-.nav-avatar{display:none}
-@media(max-width:820px){
-  .logo{align-items:center}
-  .nav-avatar{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover;margin-right:10px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--magenta)}
-}
-
 /* conversa com a IA: altura fixa durante a animação (sem pulo na página) */
 .chat{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 .chat>.typing,.chat>.msg.ai{grid-row:3;grid-column:1;align-self:start}
@@ -1326,7 +1319,7 @@ h2.wsplit.win-in .wi{transform:none}
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#topo" class="logo" aria-label="julia nunes, início"><img class="nav-avatar" data-src="img/avatar-julia.webp" alt="" width="64" height="64">julia nunes<span class="ld"></span></a>
+    <a href="#topo" class="logo" aria-label="julia nunes, início">julia nunes<span class="ld"></span></a>
     <nav class="nav-links" aria-label="Menu principal">
       <a href="#projetos">Projetos</a>
       <a href="#servicos">Serviços</a>
@@ -2636,7 +2629,7 @@ document.querySelectorAll(".ftab").forEach(t=>t.addEventListener("click",()=>set
 <style id="hero-gl">
 /* ===== Hero em card com degradê vivo (WebGL) ===== */
 body section.h2c.has-gl{margin:0;padding-top:90px;border:0;border-radius:0;overflow:hidden;isolation:isolate;color:#fff;
-  background:#5c0f2c linear-gradient(135deg,#7d1240 0%,#4a0d22 45%,#b8135f 100%)}
+  background:#45102a linear-gradient(135deg,#5a1636 0%,#3f0e25 50%,#7a3456 100%)}
 .h2c-gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
 /* véu suave do lado do texto, para a leitura ficar confortável em qualquer cor */
 .h2c-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(58,8,26,.62) 0%,rgba(58,8,26,.34) 38%,rgba(58,8,26,0) 62%)}
@@ -2683,24 +2676,23 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);
  return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
 float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*1.9+vec2(1.7,9.2);a*=.5;}return v*1.14;}float fb0(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*1.9+vec2(1.7,9.2);a*=.5;}return v;}
 float field(vec2 p,float k){vec2 q=vec2(fb(p+vec2(0.,k)),fb(p+vec2(5.2,1.3)-k));
- vec2 w=vec2(fb(p+1.8*q+vec2(1.7,9.2)+k*.7),fb(p+1.8*q+vec2(8.3,2.8)-k*.6));return fb(p+2.2*w);}
+ vec2 w=vec2(fb(p+1.1*q+vec2(1.7,9.2)+k*.7),fb(p+1.1*q+vec2(8.3,2.8)-k*.6));return fb(p+1.3*w);}
 void main(){
- vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.)*.62;
- float k=t*.13;
- float ca=cos(t*.035),sa=sin(t*.035);p=mat2(ca,-sa,sa,ca)*p+vec2(sin(t*.07),cos(t*.05))*.18;
+ vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.)*.42;
+ float k=t*.045;
+ float ca=cos(t*.012),sa=sin(t*.012);p=mat2(ca,-sa,sa,ca)*p+vec2(sin(t*.025),cos(t*.02))*.12;
  float f=field(p,k);
  float fx=field(p+vec2(.02,0.),k),fy=field(p+vec2(0.,.02),k);
- vec3 nr=normalize(vec3((f-fx)*3.2,(f-fy)*3.2,1.));
+ vec3 nr=normalize(vec3((f-fx)*1.4,(f-fy)*1.4,1.));
  float lit=clamp(dot(nr,normalize(vec3(-.5,.6,.65))),0.,1.);
- float g=smoothstep(.18,.82,f);
- vec3 wine=vec3(.30,.04,.13),deep=vec3(.48,.06,.26),mag=vec3(.72,.12,.43),hot=vec3(.91,.38,.58),lil=vec3(.78,.47,.84),rosa=vec3(.97,.72,.83);
- vec3 c=mix(wine,deep,smoothstep(0.,.3,g));
- c=mix(c,mag,smoothstep(.25,.5,g));
- c=mix(c,lil,smoothstep(.42,.66,g)*smoothstep(.15,.85,uv.x+uv.y*.4));
- c=mix(c,hot,smoothstep(.5,.75,g)*(1.-smoothstep(.2,.9,uv.x+uv.y*.4))*.9+smoothstep(.62,.8,g)*.35);
- c=mix(c,rosa,smoothstep(.78,.98,g)*.75);
- c*=.86+.26*lit;
- c+=vec3(1.,.88,.95)*pow(lit,10.)*.12;
+ float g=smoothstep(.1,.9,f);
+ vec3 base=vec3(.25,.06,.14),wine=vec3(.36,.09,.20),plum=vec3(.47,.18,.33),dusty=vec3(.66,.38,.50),veil=vec3(.82,.62,.70);
+ vec3 c=mix(base,wine,smoothstep(.05,.45,g));
+ c=mix(c,plum,smoothstep(.35,.7,g));
+ c=mix(c,vec3(.70,.15,.42),smoothstep(.35,.75,g)*.6*(.45+.55*(1.-smoothstep(.3,1.2,uv.x+uv.y*.3))));
+ c=mix(c,dusty,smoothstep(.55,.9,g)*.7*smoothstep(.15,1.,uv.x+uv.y*.3));
+ c=mix(c,veil,smoothstep(.8,1.,g)*.35);
+ c*=.9+.16*lit;
  gl_FragColor=vec4(c,1.);}`;
 const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
 const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f){cv.remove();return}
