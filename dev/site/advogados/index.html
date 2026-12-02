@@ -291,10 +291,12 @@ button.project__media{width:100%;background:none}
 .footer a:hover{color:#fff;text-decoration:underline}
 
 /* ---------- Visualizador de projetos (igual ao da home: só visualização) ---------- */
-.viewer{width:min(900px,calc(100vw - 32px));height:calc(100dvh - 72px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;overflow:visible}
-.viewer[open]{display:flex;animation:abre .45s var(--ease)}
+.viewer{width:min(1180px,calc(100vw - 80px));height:calc(100dvh - 64px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;overflow:visible}
+.viewer[open]{display:flex;transform-origin:var(--ox,50%) var(--oy,50%);animation:abre .6s cubic-bezier(.2,.9,.25,1)}
 .viewer::backdrop{background:rgba(29,6,16,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@keyframes abre{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes abre{from{opacity:0;transform:scale(.35)}60%{opacity:1}to{opacity:1;transform:none}}
+.viewer[open]::backdrop{animation:fundo .4s ease}
+@keyframes fundo{from{opacity:0}to{opacity:1}}
 .viewer .win{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 120px -20px rgba(40,5,20,.6)}
 .viewer .wbar{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 36px 6px 16px;border-bottom:1px solid var(--line-rosa);background:#fbf7f8}
 .viewer .wbar i{width:9px;height:9px;border-radius:50%;background:#e2cfd6;flex:none}
@@ -303,10 +305,15 @@ button.project__media{width:100%;background:none}
 .devices-tg{display:flex;padding:3px;border-radius:999px;background:#efe7ea}
 .devices-tg button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:600 13px/1 inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
 .devices-tg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.vbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#f3eef0;-webkit-overflow-scrolling:touch}
-.vbody img{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+.vbody{position:relative;flex:1;min-height:0;display:flex;justify-content:center;background:#f3eef0}
+.vframe{width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .4s ease,width .45s var(--ease)}
+.viewer.is-loaded .vframe{opacity:1}
+.vload{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--ink-2);font-size:15px;pointer-events:none}
+.vload::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid var(--nevoa);border-top-color:var(--magenta);animation:gira .8s linear infinite}
+.viewer.is-loaded .vload{display:none}
+@keyframes gira{to{transform:rotate(360deg)}}
 .viewer.is-celular .vbody{padding:20px 0}
-.viewer.is-celular .vbody img{width:390px;max-width:calc(100% - 32px);border-radius:24px;box-shadow:0 0 0 8px #1d1d20,0 30px 60px -20px rgba(40,5,20,.5)}
+.viewer.is-celular .vframe{width:390px;max-width:calc(100% - 32px);border-radius:24px;box-shadow:0 0 0 8px #1d1d20,0 30px 60px -20px rgba(40,5,20,.5)}
 .vclose{position:absolute;top:-20px;right:-20px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .vclose:hover{transform:rotate(90deg)}
 .vclose svg{width:20px;height:20px}
@@ -322,11 +329,11 @@ body.viewer-aberto{overflow:hidden}
   .viewer .wbar i{display:none}
   .devices-tg{display:none}
   .viewer.is-celular .vbody{padding:0}
-  .viewer .vbody img{width:100%;max-width:none;border-radius:0;box-shadow:none}
+  .viewer .vframe{width:100%!important;max-width:none;border-radius:0;box-shadow:none!important}
   .viewer__cta{padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 16px}
   .viewer__cta p{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){.viewer[open]{animation:none}.vclose{transition:none}}
+@media (prefers-reduced-motion:reduce){.viewer[open],.viewer[open]::backdrop{animation:none}.vclose{transition:none}.vload::before{animation:none}}
 
 /* ---------- WhatsApp flutuante ---------- */
 .wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
@@ -777,7 +784,7 @@ body.viewer-aberto{overflow:hidden}
         <button type="button" data-device="cel" aria-pressed="false">Celular</button>
       </div>
     </div>
-    <div class="vbody" tabindex="0" aria-label="Página inteira do projeto, role para ver"><img alt="" decoding="async"></div>
+    <div class="vbody"><p class="vload">Carregando a página…</p><iframe class="vframe" title="Página do projeto" sandbox="allow-scripts allow-same-origin"></iframe></div>
     <div class="viewer__cta">
       <p>Gostou? Seu escritório pode ter um site assim.</p>
       <a class="btn btn-cta" href="https://wa.me/5519989080803" data-wa="projeto" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Quero um assim</a>
@@ -804,39 +811,65 @@ body.viewer-aberto{overflow:hidden}
     a.addEventListener('click', function () { evento('clique_whatsapp', { origem: a.getAttribute('data-wa') }); });
   });
 
-  /* Visualizador: mostra a página inteira do projeto por cima da página (só imagem, sem sair daqui) */
-  var PROJETOS = {
-    vp:   { pc: '/advogados/img/vp-inteira-pc.jpg',   cel: '/advogados/img/vp-inteira-cel.jpg' },
-    acel: { pc: '/advogados/img/acel-inteira-pc.jpg', cel: '/advogados/img/acel-inteira-cel.jpg' },
-    bf:   { pc: '/advogados/img/bf-inteira-pc.jpg',   cel: '/advogados/img/bf-inteira-cel.jpg' }
-  };
+  /* Visualizador: abre a página do projeto com as animações dela, por cima da página.
+     Fica travada: sem formulários, sem novas abas e sem links para fora (só visualização). */
+  var PROJETOS = { vp: '/adv/', acel: '/acelerador/', bf: '/black-friday/' };
   var viewer = document.getElementById('viewer');
-  var corpo = viewer.querySelector('.vbody');
-  var img = corpo.querySelector('img');
+  var frame = viewer.querySelector('.vframe');
   var titulo = document.getElementById('viewer-titulo');
-  var atual = null;
   var celular = window.matchMedia('(max-width: 720px)');
   function device(qual) {
     viewer.classList.toggle('is-celular', qual === 'cel');
     viewer.querySelectorAll('[data-device]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-device') === qual ? 'true' : 'false'); });
-    if (atual) { img.src = PROJETOS[atual][qual]; corpo.scrollTop = 0; }
   }
-  function abrir(chave, nome) {
-    atual = chave;
+  function abrir(chave, nome, ev) {
+    var x = ev && ev.clientX ? ev.clientX : innerWidth / 2, y = ev && ev.clientY ? ev.clientY : innerHeight / 2;
+    viewer.style.setProperty('--ox', x + 'px'); viewer.style.setProperty('--oy', y + 'px');
     titulo.textContent = nome;
-    img.alt = 'Página inteira do projeto ' + nome;
+    frame.title = 'Página do projeto ' + nome;
+    viewer.classList.remove('is-loaded');
     device(celular.matches ? 'cel' : 'pc');
+    frame.src = PROJETOS[chave];
     document.body.classList.add('viewer-aberto');
     if (typeof viewer.showModal === 'function') viewer.showModal(); else viewer.setAttribute('open', '');
+    var r = viewer.getBoundingClientRect();
+    viewer.style.setProperty('--ox', (x - r.left) + 'px'); viewer.style.setProperty('--oy', (y - r.top) + 'px');
     evento('ver_projeto', { projeto: nome });
   }
   function fechar() { if (typeof viewer.close === 'function') viewer.close(); else viewer.removeAttribute('open'); }
-  viewer.addEventListener('close', function () { document.body.classList.remove('viewer-aberto'); img.removeAttribute('src'); atual = null; });
+  function travar() {
+    var w, d;
+    try { w = frame.contentWindow; d = frame.contentDocument; } catch (err) { return; }
+    if (!d || !d.body) return;
+    var estilo = d.createElement('style');
+    estilo.textContent = '#jn-aviso{position:fixed;left:50%;bottom:20px;z-index:2147483647;transform:translate(-50%,20px);opacity:0;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:#111;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;pointer-events:none}#jn-aviso.on{opacity:1;transform:translate(-50%,0)}#cookie-banner,.cookie-banner{display:none!important}';
+    d.head.appendChild(estilo);
+    var aviso = d.createElement('div'); aviso.id = 'jn-aviso'; aviso.setAttribute('role', 'status');
+    aviso.textContent = 'Visualização do projeto: botões e formulários estão desativados aqui.';
+    d.body.appendChild(aviso);
+    var t;
+    function mostrar() { aviso.classList.add('on'); clearTimeout(t); t = setTimeout(function () { aviso.classList.remove('on'); }, 2400); }
+    w.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); mostrar(); }, true);
+    w.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a[href], form button, button[type="submit"], input[type="submit"]');
+      if (!el) return;
+      if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; if (h === '' || h.charAt(0) === '#') return; }
+      e.preventDefault(); e.stopImmediatePropagation(); mostrar();
+    }, true);
+    w.open = function () { mostrar(); return null; };
+    w.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  }
+  frame.addEventListener('load', function () {
+    if (!frame.getAttribute('src')) return;
+    travar();
+    viewer.classList.add('is-loaded');
+  });
+  viewer.addEventListener('close', function () { document.body.classList.remove('viewer-aberto'); frame.removeAttribute('src'); });
   viewer.querySelector('[data-viewer-fechar]').addEventListener('click', fechar);
   viewer.addEventListener('click', function (e) { if (e.target === viewer) fechar(); });
   viewer.querySelectorAll('[data-device]').forEach(function (b) { b.addEventListener('click', function () { device(b.getAttribute('data-device')); }); });
   document.querySelectorAll('[data-proj]').forEach(function (b) {
-    b.addEventListener('click', function () { abrir(b.getAttribute('data-proj'), b.getAttribute('data-title')); });
+    b.addEventListener('click', function (ev) { abrir(b.getAttribute('data-proj'), b.getAttribute('data-title'), ev); });
   });
 
   /* Animações de entrada (desligadas com "reduzir movimento") */
