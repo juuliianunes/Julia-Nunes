@@ -210,27 +210,15 @@ section{scroll-margin-top:84px}
 .capture__list{display:grid;gap:12px;font-size:17px}
 .capture__list li{display:flex;gap:12px;align-items:flex-start}
 .capture__list svg{flex:none;width:22px;height:22px;color:var(--magenta);margin-top:2px}
-.form{display:grid;gap:18px;padding:clamp(24px,4vw,40px);background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(17,17,17,.35)}
-.form h3{font-size:26px}
-.field{display:grid;gap:8px}
-.field label,.field legend{font-size:15px;font-weight:600}
-.field .opt{font-weight:400;color:var(--ink-2)}
-.field input,.field select{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #cfcfd6;border-radius:14px;font:inherit;font-size:17px;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
-.field select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px}
-.field input:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,17,.08)}
-.field input[aria-invalid="true"]{border-color:#b42318}
-.field__error{font-size:14px;color:#b42318;min-height:0}
-.field__error:empty{display:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-fieldset.field{border:0;padding:0;margin:0}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{position:relative}
-.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:8px 12px;border:1.5px solid #cfcfd6;border-radius:14px;font-size:16px;font-weight:500;transition:border-color .2s,background-color .2s}
-.choice input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
-.choice input:focus-visible+span{outline:3px solid var(--magenta);outline-offset:2px}
-.form .btn{width:100%;margin-top:4px;min-height:60px;font-size:18px}
-.form__privacy{font-size:14px;color:var(--ink-2);text-align:center}
+.wa-card{display:grid;gap:20px;padding:clamp(24px,4vw,40px);background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(17,17,17,.35)}
+.wa-card__chat{padding:20px;border-radius:18px;background:#efeae2}
+.wa-card__msg{margin-left:auto;max-width:88%;padding:12px 16px;border-radius:14px 14px 4px 14px;background:#d9fdd3;font-size:16px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa-card h3{font-size:22px;letter-spacing:-.015em}
+.wa-card__list{display:grid;gap:10px;font-size:17px;color:var(--ink-2)}
+.wa-card__list li{display:flex;gap:12px}
+.wa-card__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:11px;border-radius:50%;background:var(--magenta)}
+.wa-card .btn{width:100%;min-height:60px;font-size:18px}
+.wa-card__note{font-size:14px;color:var(--ink-2);text-align:center}
 
 /* ---------- FAQ ---------- */
 .faq__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
@@ -299,7 +287,6 @@ fieldset.field{border:0;padding:0;margin:0}
   .hero{padding-top:112px}
   .hero__ctas .btn{width:100%}
   .pillars,.features,.steps{grid-template-columns:1fr}
-  .row,.choices{grid-template-columns:1fr}
   .project .phone{width:28%}
   .faq__item summary{font-size:18px;padding:20px 0}
   .faq__answer{padding-right:0}
@@ -328,7 +315,7 @@ fieldset.field{border:0;padding:0;margin:0}
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn--ink btn--sm" href="#contato" data-evento="cta_header">Quero meu site</a>
+    <a class="btn btn--ink btn--sm" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero meu site</a>
   </div>
 </header>
 
@@ -342,7 +329,7 @@ fieldset.field{border:0;padding:0;margin:0}
         <h1 id="titulo" class="rv" style="--d:80ms">Sites para advogados que querem ser <em>encontrados</em> no Google e indicados pelas IAs.</h1>
         <p class="lead rv" style="--d:160ms">Você me conta como o seu escritório trabalha. Eu escrevo os textos, desenho e publico um site sóbrio e claro, dentro das regras de publicidade da OAB, que leva o cliente até o seu WhatsApp.</p>
         <div class="hero__ctas rv" style="--d:240ms">
-          <a class="btn btn--light" href="#contato" data-evento="cta_hero">Quero o site do meu escritório <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="btn btn--light" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero o site do meu escritório <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
           <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
         </div>
         <p class="hero__trust rv" style="--d:320ms">Já criei páginas para a advocacia, como as do <strong>Acelerador da Advocacia Bancária</strong> e da <strong>Black Friday Infinita</strong>, da Dra. Andressa Bacellar.</p>
@@ -554,64 +541,32 @@ fieldset.field{border:0;padding:0;margin:0}
     </div>
   </section>
 
-  <!-- ===== FORMULÁRIO ===== -->
+  <!-- ===== CONTATO ===== -->
   <section class="section capture" id="contato" aria-labelledby="t-contato">
     <div class="container capture__grid">
       <div class="capture__text">
         <span class="eyebrow rv">Próximo passo</span>
         <h2 id="t-contato" class="h2 rv">Me conta sobre o seu escritório.</h2>
-        <p class="lead rv">São quatro perguntas rápidas. Ao enviar, o WhatsApp abre com tudo escrito e eu te respondo com uma ideia de como o seu site pode ficar.</p>
+        <p class="lead rv">Me chama no WhatsApp e eu te respondo com uma ideia de como o site do seu escritório pode ficar.</p>
         <ul class="capture__list rv">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem compromisso: primeiro a gente conversa</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Proposta com valor e prazo depois da conversa</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Atendimento online para escritórios de todo o Brasil</li>
         </ul>
       </div>
-
-      <form class="form rv" id="form-lead" novalidate aria-labelledby="t-form">
-        <h3 id="t-form">Peça uma ideia para o seu site</h3>
-        <div class="field">
-          <label for="f-nome">Seu nome</label>
-          <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
-          <p class="field__error" id="e-nome" role="alert"></p>
+      <div class="wa-card rv">
+        <div class="wa-card__chat" aria-hidden="true">
+          <p class="wa-card__msg">Oi, Julia! Vim pela página de sites para advogados e quero conversar sobre o site do meu escritório.</p>
         </div>
-        <div class="row">
-          <div class="field">
-            <label for="f-escritorio">Escritório <span class="opt">(opcional)</span></label>
-            <input id="f-escritorio" name="escritorio" type="text" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="f-cidade">Cidade</label>
-            <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required aria-describedby="e-cidade">
-            <p class="field__error" id="e-cidade" role="alert"></p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-area">Principal área de atuação</label>
-          <select id="f-area" name="area">
-            <option>Trabalhista</option>
-            <option>Família e Sucessões</option>
-            <option>Civil e Contratos</option>
-            <option>Empresarial</option>
-            <option>Bancário</option>
-            <option>Previdenciário</option>
-            <option>Tributário</option>
-            <option>Imobiliário</option>
-            <option>Consumidor</option>
-            <option>Criminal</option>
-            <option>Várias áreas</option>
-          </select>
-        </div>
-        <fieldset class="field">
-          <legend>O escritório já tem site?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="site" value="Ainda não tenho site" checked><span>Ainda não tenho</span></label>
-            <label class="choice"><input type="radio" name="site" value="Tenho site e quero refazer"><span>Tenho, quero refazer</span></label>
-          </div>
-        </fieldset>
-        <button class="btn btn--ink btn--wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg> Enviar pelo WhatsApp</button>
-        <p class="form__privacy">Seus dados vão só para a conversa no WhatsApp. Nada fica salvo nesta página.</p>
-      </form>
+        <h3>Para a conversa render, me conta:</h3>
+        <ul class="wa-card__list">
+          <li>O nome do escritório e a cidade</li>
+          <li>As principais áreas de atuação</li>
+          <li>Se você já tem site ou vai começar do zero</li>
+        </ul>
+        <a class="btn btn--ink btn--wa" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Chamar no WhatsApp</a>
+        <p class="wa-card__note">A mensagem já vai escrita. É só tocar em enviar.</p>
+      </div>
     </div>
   </section>
 
@@ -677,7 +632,7 @@ fieldset.field{border:0;padding:0;margin:0}
       <h2 id="t-final" class="h2 rv">Vamos criar o site do seu escritório?</h2>
       <p class="lead rv">Me conta um pouco sobre o seu trabalho e eu te respondo com uma ideia de como o site pode ficar.</p>
       <div class="final__ctas rv">
-        <a class="btn btn--light" href="#contato" data-evento="cta_final">Quero meu site <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn--light" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero meu site <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="btn btn--ghost btn--wa" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Chamar no WhatsApp</a>
       </div>
     </div>
@@ -715,40 +670,6 @@ fieldset.field{border:0;padding:0;margin:0}
   });
   document.querySelectorAll('[data-evento]').forEach(function (a) {
     a.addEventListener('click', function () { evento(a.getAttribute('data-evento')); });
-  });
-
-  /* Formulário: valida e abre o WhatsApp com os dados escritos */
-  var form = document.getElementById('form-lead');
-  function erro(campo, msg) {
-    var p = document.getElementById('e-' + campo.name);
-    campo.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (p) p.textContent = msg || '';
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nome = form.nome, cidade = form.cidade, primeiro = null;
-    [[nome, 'Escreva o seu nome.'], [cidade, 'Escreva a cidade do escritório.']].forEach(function (par) {
-      var vazio = !par[0].value.trim();
-      erro(par[0], vazio ? par[1] : '');
-      if (vazio && !primeiro) primeiro = par[0];
-    });
-    if (primeiro) { primeiro.focus(); return; }
-    var linhas = [
-      'Oi, Julia! Vim pela página de sites para advogados.',
-      '',
-      'Nome: ' + nome.value.trim(),
-      form.escritorio.value.trim() ? 'Escritório: ' + form.escritorio.value.trim() : null,
-      'Cidade: ' + cidade.value.trim(),
-      'Área principal: ' + form.area.value,
-      'Site: ' + form.site.value
-    ].filter(function (l) { return l !== null; });
-    evento('lead_formulario', { area: form.area.value });
-    var url = linkWa(linhas.join('\n'));
-    var aba = window.open(url, '_blank');
-    if (aba) { aba.opener = null; } else { window.location.href = url; }
-  });
-  [form.nome, form.cidade].forEach(function (c) {
-    c.addEventListener('input', function () { if (c.value.trim()) erro(c, ''); });
   });
 
   /* Animações de entrada (desligadas com "reduzir movimento") */
