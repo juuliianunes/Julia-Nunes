@@ -161,6 +161,8 @@ section{scroll-margin-top:96px}
 .projects{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .project{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(20px,3vw,32px)}
 .project:nth-child(even) .project__media{order:2}
+button.fcard,button.project__media{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.project__media{width:100%;background:none}
 .project__media{position:relative;display:block;padding:0 4% 7% 0;text-decoration:none;border-radius:18px;cursor:pointer}
 .project:nth-child(even) .project__media{padding:0 0 7% 4%}
 .browser{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line-rosa);box-shadow:0 30px 60px -30px rgba(74,13,34,.5)}
@@ -288,40 +290,43 @@ section{scroll-margin-top:96px}
 .footer a{text-decoration:none}
 .footer a:hover{color:#fff;text-decoration:underline}
 
-/* ---------- Visualizador de projetos (abre o site sem sair da página) ---------- */
-.viewer{width:min(1240px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:22px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 40px 120px -20px rgba(40,5,20,.6)}
-.viewer[open]{display:flex;flex-direction:column;animation:abre .45s var(--ease)}
-.viewer::backdrop{background:rgba(29,6,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* ---------- Visualizador de projetos (igual ao da home: só visualização) ---------- */
+.viewer{width:min(900px,calc(100vw - 32px));height:calc(100dvh - 72px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;overflow:visible}
+.viewer[open]{display:flex;animation:abre .45s var(--ease)}
+.viewer::backdrop{background:rgba(29,6,16,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @keyframes abre{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.viewer__bar{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line-rosa);background:#fff}
-.viewer__title{flex:1;min-width:0;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viewer__title small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
-.devices-tg{display:flex;padding:4px;border-radius:999px;background:var(--bg-soft)}
-.devices-tg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:600 14px/1 inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
+.viewer .win{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 120px -20px rgba(40,5,20,.6)}
+.viewer .wbar{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 36px 6px 16px;border-bottom:1px solid var(--line-rosa);background:#fbf7f8}
+.viewer .wbar i{width:9px;height:9px;border-radius:50%;background:#e2cfd6;flex:none}
+.viewer .wbar i:first-child{margin-left:0}
+.viewer .wbar .url{flex:1;min-width:0;margin-left:6px;font-size:14px;font-weight:600;color:#3a3a3f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devices-tg{display:flex;padding:3px;border-radius:999px;background:#efe7ea}
+.devices-tg button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:600 13px/1 inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
 .devices-tg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.viewer__close{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--bg-soft);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background-color .2s}
-.viewer__close:hover{background:var(--nevoa)}
-.viewer__close svg{width:20px;height:20px}
-.viewer__body{position:relative;flex:1;min-height:0;background:#f3eef0;display:flex;justify-content:center}
-.viewer__frame{width:100%;height:100%;border:0;background:#fff;transition:width .4s var(--ease)}
-.viewer.is-celular .viewer__body{padding:20px 0}
-.viewer.is-celular .viewer__frame{width:390px;border-radius:28px;box-shadow:0 0 0 8px #1d1d20,0 30px 60px -20px rgba(40,5,20,.5)}
-.viewer__loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--ink-2);font-size:15px}
-.viewer__loading::before{content:"";width:34px;height:34px;margin:0 auto 10px;display:block;border-radius:50%;border:3px solid var(--nevoa);border-top-color:var(--magenta);animation:gira .8s linear infinite}
-.viewer.is-loaded .viewer__loading{display:none}
-@keyframes gira{to{transform:rotate(360deg)}}
-.viewer__cta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 22px;background:var(--ink);color:#fff}
-.viewer__cta p{font-size:16px;font-weight:600}
-.viewer__cta .btn{min-height:46px;padding:10px 20px;font-size:15px;white-space:nowrap}
+.vbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#f3eef0;-webkit-overflow-scrolling:touch}
+.vbody img{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+.viewer.is-celular .vbody{padding:20px 0}
+.viewer.is-celular .vbody img{width:390px;max-width:calc(100% - 32px);border-radius:24px;box-shadow:0 0 0 8px #1d1d20,0 30px 60px -20px rgba(40,5,20,.5)}
+.vclose{position:absolute;top:-20px;right:-20px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
+.vclose:hover{transform:rotate(90deg)}
+.vclose svg{width:20px;height:20px}
+.viewer__cta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;background:var(--ink);color:#fff}
+.viewer__cta p{font-size:15px;font-weight:600}
+.viewer__cta .btn{min-height:44px;padding:10px 18px;font-size:15px;white-space:nowrap}
 body.viewer-aberto{overflow:hidden}
 @media (max-width:720px){
-  .viewer{width:100vw;height:100dvh;border-radius:0}
+  .viewer{width:100vw;height:100dvh}
+  .viewer .win{border-radius:0}
+  .viewer .wbar{padding-right:60px;min-height:52px}
+  .vclose{top:4px;right:8px;box-shadow:none;background:#efe7ea}
+  .viewer .wbar i{display:none}
   .devices-tg{display:none}
-  .viewer__bar{padding-left:16px}
+  .viewer.is-celular .vbody{padding:0}
+  .viewer .vbody img{width:100%;max-width:none;border-radius:0;box-shadow:none}
   .viewer__cta{padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 16px}
   .viewer__cta p{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){.viewer[open]{animation:none}.viewer__loading::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.viewer[open]{animation:none}.vclose{transition:none}}
 
 /* ---------- WhatsApp flutuante ---------- */
 .wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
@@ -377,6 +382,7 @@ body.viewer-aberto{overflow:hidden}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></g></symbol>
+  <symbol id="i-ver" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
   <symbol id="i-abrir" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.24-.7.24-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.16 12C2.16 6.55 6.6 2.11 12.06 2.11c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></symbol>
 </svg>
@@ -402,17 +408,104 @@ body.viewer-aberto{overflow:hidden}
       <div class="hero__copy">
         <span class="kicker rv">Sites para advocacia</span>
         <h1 id="titulo" class="rv" style="--d:80ms"><span class="l">Sites para <span class="mk">advogados</span></span> <span class="l">que querem ser</span> <span class="l">encontrados no <span class="mk">Google</span></span> <span class="l">e indicados pelas <span class="mk">IAs</span>.</span></h1>
-        <p class="hero__lead rv" style="--d:160ms">Você me conta como o seu escritório trabalha. Eu escrevo os textos, desenho e publico um site claro, dentro das regras de publicidade da OAB, que leva o cliente até o seu WhatsApp.</p>
+        <p class="hero__lead rv" style="--d:160ms">Você me conta como o seu escritório trabalha. Eu escrevo os textos, desenho e publico um site claro, dentro das regras de publicidade da OAB, que leva o cliente até o seu atendimento.</p>
         <div class="hero__ctas rv" style="--d:240ms">
           <a class="btn btn-anim btn-white" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero o site do meu escritório <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
         </div>
       </div>
       <div class="stage rv" style="--d:150ms">
-        <a class="fcard fcard--1" href="/adv/" data-site="/adv/" data-title="Vasconcelos &amp; Prado Advogados" aria-label="Abrir o site Vasconcelos &amp; Prado Advogados"><img src="/advogados/img/vp-thumb.webp" alt="" width="420" height="483"></a>
-        <a class="fcard fcard--2" href="/acelerador/" data-site="/acelerador/" data-demo data-title="Acelerador da Advocacia Bancária" aria-label="Abrir a página do Acelerador da Advocacia Bancária"><img src="/advogados/img/acel-thumb.webp" alt="" width="420" height="483"></a>
+        <button type="button" class="fcard fcard--1" data-proj="vp" data-title="Vasconcelos &amp; Prado Advogados" aria-label="Ver a página inteira: Vasconcelos &amp; Prado Advogados"><img src="/advogados/img/vp-thumb.webp" alt="" width="420" height="483"></button>
+        <button type="button" class="fcard fcard--2" data-proj="acel" data-title="Acelerador da Advocacia Bancária" aria-label="Ver a página inteira: Acelerador da Advocacia Bancária"><img src="/advogados/img/acel-thumb.webp" alt="" width="420" height="483"></button>
         <img class="stage__photo" src="/img/julia-hero2.webp" alt="Julia Nunes, web designer, sentada com os braços cruzados sobre os joelhos" width="589" height="800" fetchpriority="high">
-        <a class="fcard fcard--3" href="/black-friday/" data-site="/black-friday/" data-demo data-title="Black Friday Infinita" aria-label="Abrir a página da Black Friday Infinita"><img src="/advogados/img/bf-thumb.webp" alt="" width="420" height="483"></a>
+        <button type="button" class="fcard fcard--3" data-proj="bf" data-title="Black Friday Infinita" aria-label="Ver a página inteira: Black Friday Infinita"><img src="/advogados/img/bf-thumb.webp" alt="" width="420" height="483"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJETOS ===== -->
+  <section class="sec projetos" id="projetos" aria-labelledby="t-projetos">
+    <div class="container">
+      <div class="sec-head">
+        <span class="label rv">Projetos para a advocacia</span>
+        <h2 id="t-projetos" class="h2 rv">Sites que eu criei para advogados.</h2>
+        <p class="lead rv">Clique em um projeto para ver a página inteira.</p>
+      </div>
+
+      <div class="projects">
+        <article class="pane project">
+          <button type="button" class="project__media rv" data-proj="vp" data-title="Vasconcelos &amp; Prado Advogados" aria-label="Ver a página inteira: Vasconcelos &amp; Prado Advogados">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/adv</span></div>
+              <div class="browser__screen"><img src="/advogados/img/vp-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
+            </div>
+            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/vp-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
+            <span class="ver" aria-hidden="true"><svg><use href="#i-ver"/></svg> Ver inteira</span>
+          </button>
+          <div class="project__body rv" style="--d:120ms">
+            <span class="tag tag--conceito">Projeto conceito</span>
+            <h3>Vasconcelos &amp; Prado Advogados</h3>
+            <p class="project__client">Site institucional de escritório de advocacia</p>
+            <p>Um modelo completo de site para escritório com várias áreas de atuação. É assim que o site do seu escritório pode ficar.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Áreas de atuação com exemplos em linguagem simples</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Equipe com fotos, inscrição na OAB e formação</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Perguntas frequentes e contato pelo WhatsApp</li>
+            </ul>
+            <button type="button" class="btn btn-line" data-proj="vp" data-title="Vasconcelos &amp; Prado Advogados"><svg aria-hidden="true"><use href="#i-ver"/></svg> Ver a página inteira</button>
+          </div>
+        </article>
+
+        <article class="pane project">
+          <button type="button" class="project__media rv" data-proj="acel" data-title="Acelerador da Advocacia Bancária" aria-label="Ver a página inteira: Acelerador da Advocacia Bancária">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/acelerador</span></div>
+              <div class="browser__screen"><img src="/advogados/img/acel-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
+            </div>
+            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/acel-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
+            <span class="ver" aria-hidden="true"><svg><use href="#i-ver"/></svg> Ver inteira</span>
+          </button>
+          <div class="project__body rv" style="--d:120ms">
+            <span class="tag">Landing page de evento</span>
+            <h3>Acelerador da Advocacia Bancária</h3>
+            <p class="project__client">Bacellar &amp; Luz · Dra. Andressa Bacellar</p>
+            <p>Página do evento presencial de três dias em Alphaville-SP para advogados que atuam com direito bancário.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Palestrantes, método e programação do evento</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vídeo da edição anterior</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Inscrição em destaque do topo ao fim da página</li>
+            </ul>
+            <button type="button" class="btn btn-line" data-proj="acel" data-title="Acelerador da Advocacia Bancária"><svg aria-hidden="true"><use href="#i-ver"/></svg> Ver a página inteira</button>
+          </div>
+        </article>
+
+        <article class="pane project">
+          <button type="button" class="project__media rv" data-proj="bf" data-title="Black Friday Infinita" aria-label="Ver a página inteira: Black Friday Infinita">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/black-friday</span></div>
+              <div class="browser__screen"><img src="/advogados/img/bf-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
+            </div>
+            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/bf-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
+            <span class="ver" aria-hidden="true"><svg><use href="#i-ver"/></svg> Ver inteira</span>
+          </button>
+          <div class="project__body rv" style="--d:120ms">
+            <span class="tag">Página de captação</span>
+            <h3>Black Friday Infinita</h3>
+            <p class="project__client">Direito Bancário · Dra. Andressa Bacellar</p>
+            <p>Página de cadastro para a live de lançamento da trilha de formações em direito bancário, voltada para advogados.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Formulário de cadastro logo na primeira tela</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Apresentação de cada formação incluída</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Data e horário da live sempre visíveis</li>
+            </ul>
+            <button type="button" class="btn btn-line" data-proj="bf" data-title="Black Friday Infinita"><svg aria-hidden="true"><use href="#i-ver"/></svg> Ver a página inteira</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="next rv">
+        <p>Seu escritório pode ser o próximo projeto aqui.</p>
+        <a class="btn btn-cta btn-anim" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero meu site <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -448,93 +541,6 @@ body.viewer-aberto{overflow:hidden}
         <div class="pane pillar rv"><span class="pillar__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Ser encontrado.</h3><p>O seu nome aparece quando alguém busca ou pergunta pela sua área de atuação.</p></div>
         <div class="pane pillar rv" style="--d:100ms"><span class="pillar__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><h3>Passar confiança.</h3><p>Equipe, OAB, formação e áreas explicadas com clareza antes do primeiro contato.</p></div>
         <div class="pane pillar rv" style="--d:200ms"><span class="pillar__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3>Ser escolhido.</h3><p>Um toque no botão e o cliente já está falando com o escritório pelo WhatsApp.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROJETOS ===== -->
-  <section class="sec projetos" id="projetos" aria-labelledby="t-projetos">
-    <div class="container">
-      <div class="sec-head">
-        <span class="label rv">Projetos para a advocacia</span>
-        <h2 id="t-projetos" class="h2 rv">Sites que eu criei para advogados.</h2>
-        <p class="lead rv">Clique em um projeto para ver o site funcionando, sem sair desta página.</p>
-      </div>
-
-      <div class="projects">
-        <article class="pane project">
-          <a class="project__media rv" href="/adv/" data-site="/adv/" data-title="Vasconcelos &amp; Prado Advogados" aria-label="Abrir o site Vasconcelos &amp; Prado Advogados ao vivo">
-            <div class="browser">
-              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/adv</span></div>
-              <div class="browser__screen"><img src="/advogados/img/vp-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
-            </div>
-            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/vp-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
-            <span class="ver" aria-hidden="true"><svg><use href="#i-abrir"/></svg> Ver ao vivo</span>
-          </a>
-          <div class="project__body rv" style="--d:120ms">
-            <span class="tag tag--conceito">Projeto conceito</span>
-            <h3>Vasconcelos &amp; Prado Advogados</h3>
-            <p class="project__client">Site institucional de escritório de advocacia</p>
-            <p>Um modelo completo de site para escritório com várias áreas de atuação. É assim que o site do seu escritório pode ficar.</p>
-            <ul class="checks">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Áreas de atuação com exemplos em linguagem simples</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Equipe com fotos, inscrição na OAB e formação</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Perguntas frequentes e contato pelo WhatsApp</li>
-            </ul>
-            <a class="btn btn-line" href="/adv/" data-site="/adv/" data-title="Vasconcelos &amp; Prado Advogados"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
-          </div>
-        </article>
-
-        <article class="pane project">
-          <a class="project__media rv" href="/acelerador/" data-site="/acelerador/" data-demo data-title="Acelerador da Advocacia Bancária" aria-label="Abrir a página do Acelerador da Advocacia Bancária ao vivo">
-            <div class="browser">
-              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/acelerador</span></div>
-              <div class="browser__screen"><img src="/advogados/img/acel-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
-            </div>
-            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/acel-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
-            <span class="ver" aria-hidden="true"><svg><use href="#i-abrir"/></svg> Ver ao vivo</span>
-          </a>
-          <div class="project__body rv" style="--d:120ms">
-            <span class="tag">Landing page de evento</span>
-            <h3>Acelerador da Advocacia Bancária</h3>
-            <p class="project__client">Bacellar &amp; Luz · Dra. Andressa Bacellar</p>
-            <p>Página do evento presencial de três dias em Alphaville-SP para advogados que atuam com direito bancário.</p>
-            <ul class="checks">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Palestrantes, método e programação do evento</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vídeo da edição anterior</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Inscrição em destaque do topo ao fim da página</li>
-            </ul>
-            <a class="btn btn-line" href="/acelerador/" data-site="/acelerador/" data-demo data-title="Acelerador da Advocacia Bancária"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
-          </div>
-        </article>
-
-        <article class="pane project">
-          <a class="project__media rv" href="/black-friday/" data-site="/black-friday/" data-demo data-title="Black Friday Infinita" aria-label="Abrir a página da Black Friday Infinita ao vivo">
-            <div class="browser">
-              <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>julianunesdesign.com.br/black-friday</span></div>
-              <div class="browser__screen"><img src="/advogados/img/bf-desktop.webp" alt="" width="1000" height="2500" loading="lazy"></div>
-            </div>
-            <div class="phone" aria-hidden="true"><div class="phone__screen"><img src="/advogados/img/bf-mobile.webp" alt="" width="390" height="2600" loading="lazy"></div></div>
-            <span class="ver" aria-hidden="true"><svg><use href="#i-abrir"/></svg> Ver ao vivo</span>
-          </a>
-          <div class="project__body rv" style="--d:120ms">
-            <span class="tag">Página de captação</span>
-            <h3>Black Friday Infinita</h3>
-            <p class="project__client">Direito Bancário · Dra. Andressa Bacellar</p>
-            <p>Página de cadastro para a live de lançamento da trilha de formações em direito bancário, voltada para advogados.</p>
-            <ul class="checks">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Formulário de cadastro logo na primeira tela</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Apresentação de cada formação incluída</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Data e horário da live sempre visíveis</li>
-            </ul>
-            <a class="btn btn-line" href="/black-friday/" data-site="/black-friday/" data-demo data-title="Black Friday Infinita"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="next rv">
-        <p>Seu escritório pode ser o próximo projeto aqui.</p>
-        <a class="btn btn-cta btn-anim" href="https://wa.me/5519989080803" data-wa="geral" target="_blank" rel="noopener">Quero meu site <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -763,21 +769,19 @@ body.viewer-aberto{overflow:hidden}
 </footer>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-titulo">
-  <div class="viewer__bar">
-    <p class="viewer__title" id="viewer-titulo"><span data-viewer-nome>Projeto</span><small>Site funcionando ao vivo</small></p>
-    <div class="devices-tg" role="group" aria-label="Ver como">
-      <button type="button" data-device="computador" aria-pressed="true">Computador</button>
-      <button type="button" data-device="celular" aria-pressed="false">Celular</button>
+  <button type="button" class="vclose" data-viewer-fechar aria-label="Fechar e voltar para a página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="win">
+    <div class="wbar"><i></i><i></i><i></i><span class="url" id="viewer-titulo">Projeto</span>
+      <div class="devices-tg" role="group" aria-label="Ver como">
+        <button type="button" data-device="pc" aria-pressed="true">Computador</button>
+        <button type="button" data-device="cel" aria-pressed="false">Celular</button>
+      </div>
     </div>
-    <button type="button" class="viewer__close" data-viewer-fechar aria-label="Fechar e voltar para a página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-  <div class="viewer__body">
-    <p class="viewer__loading">Carregando o site…</p>
-    <iframe class="viewer__frame" title="Site do projeto" loading="lazy"></iframe>
-  </div>
-  <div class="viewer__cta">
-    <p>Gostou? Seu escritório pode ter um site assim.</p>
-    <a class="btn btn-cta" href="https://wa.me/5519989080803" data-wa="projeto" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Quero um assim</a>
+    <div class="vbody" tabindex="0" aria-label="Página inteira do projeto, role para ver"><img alt="" decoding="async"></div>
+    <div class="viewer__cta">
+      <p>Gostou? Seu escritório pode ter um site assim.</p>
+      <a class="btn btn-cta" href="https://wa.me/5519989080803" data-wa="projeto" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Quero um assim</a>
+    </div>
   </div>
 </dialog>
 
@@ -800,75 +804,39 @@ body.viewer-aberto{overflow:hidden}
     a.addEventListener('click', function () { evento('clique_whatsapp', { origem: a.getAttribute('data-wa') }); });
   });
 
-  /* Visualizador: abre o site do projeto por cima da página, sem sair dela */
+  /* Visualizador: mostra a página inteira do projeto por cima da página (só imagem, sem sair daqui) */
+  var PROJETOS = {
+    vp:   { pc: '/advogados/img/vp-inteira-pc.jpg',   cel: '/advogados/img/vp-inteira-cel.jpg' },
+    acel: { pc: '/advogados/img/acel-inteira-pc.jpg', cel: '/advogados/img/acel-inteira-cel.jpg' },
+    bf:   { pc: '/advogados/img/bf-inteira-pc.jpg',   cel: '/advogados/img/bf-inteira-cel.jpg' }
+  };
   var viewer = document.getElementById('viewer');
-  var frame = viewer.querySelector('iframe');
-  var nome = viewer.querySelector('[data-viewer-nome]');
-  var nomeProjeto = '';
+  var corpo = viewer.querySelector('.vbody');
+  var img = corpo.querySelector('img');
+  var titulo = document.getElementById('viewer-titulo');
+  var atual = null;
+  var celular = window.matchMedia('(max-width: 720px)');
   function device(qual) {
-    viewer.classList.toggle('is-celular', qual === 'celular');
+    viewer.classList.toggle('is-celular', qual === 'cel');
     viewer.querySelectorAll('[data-device]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-device') === qual ? 'true' : 'false'); });
+    if (atual) { img.src = PROJETOS[atual][qual]; corpo.scrollTop = 0; }
   }
-  var demo = false;
-  function abrir(url, titulo, ehDemo) {
-    demo = !!ehDemo;
-    nomeProjeto = titulo;
-    nome.textContent = titulo;
-    frame.title = 'Site ' + titulo;
-    viewer.classList.remove('is-loaded');
-    device('computador');
-    frame.src = url;
+  function abrir(chave, nome) {
+    atual = chave;
+    titulo.textContent = nome;
+    img.alt = 'Página inteira do projeto ' + nome;
+    device(celular.matches ? 'cel' : 'pc');
     document.body.classList.add('viewer-aberto');
     if (typeof viewer.showModal === 'function') viewer.showModal(); else viewer.setAttribute('open', '');
-    evento('ver_projeto', { projeto: titulo });
+    evento('ver_projeto', { projeto: nome });
   }
-  function fechar() {
-    if (typeof viewer.close === 'function') viewer.close(); else viewer.removeAttribute('open');
-  }
-  /* Sites de clientes reais: na demonstração, formulários, envios e links externos ficam desativados */
-  function travarDemo() {
-    var w, d;
-    try { w = frame.contentWindow; d = frame.contentDocument; } catch (err) { return; }
-    if (!d || !d.body || d.getElementById('jn-demo-aviso')) return;
-    var estilo = d.createElement('style');
-    estilo.textContent = '#jn-demo-aviso{position:fixed;left:50%;bottom:20px;z-index:2147483647;transform:translate(-50%,20px);opacity:0;max-width:calc(100% - 32px);padding:14px 18px;border-radius:14px;background:#111;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;pointer-events:none}#jn-demo-aviso.on{opacity:1;transform:translate(-50%,0)}';
-    d.head.appendChild(estilo);
-    var aviso = d.createElement('div');
-    aviso.id = 'jn-demo-aviso'; aviso.setAttribute('role', 'status');
-    aviso.textContent = 'Demonstração: formulários e botões de compra estão desativados aqui.';
-    d.body.appendChild(aviso);
-    var t;
-    function mostrar() { aviso.classList.add('on'); clearTimeout(t); t = setTimeout(function () { aviso.classList.remove('on'); }, 2600); }
-    w.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); mostrar(); }, true);
-    w.addEventListener('click', function (e) {
-      var el = e.target.closest && e.target.closest('a[href], form button, button[type="submit"], input[type="submit"]');
-      if (!el) return;
-      if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; if (h === '' || h.charAt(0) === '#') return; }
-      e.preventDefault(); e.stopImmediatePropagation(); mostrar();
-    }, true);
-    w.open = function () { mostrar(); return null; };
-  }
-  frame.addEventListener('load', function () {
-    if (!frame.getAttribute('src')) return;
-    if (demo) travarDemo();
-    try { frame.contentWindow.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); }); } catch (err) {}
-    viewer.classList.add('is-loaded');
-  });
-  viewer.addEventListener('close', function () {
-    document.body.classList.remove('viewer-aberto');
-    frame.removeAttribute('src');
-  });
+  function fechar() { if (typeof viewer.close === 'function') viewer.close(); else viewer.removeAttribute('open'); }
+  viewer.addEventListener('close', function () { document.body.classList.remove('viewer-aberto'); img.removeAttribute('src'); atual = null; });
   viewer.querySelector('[data-viewer-fechar]').addEventListener('click', fechar);
   viewer.addEventListener('click', function (e) { if (e.target === viewer) fechar(); });
-  viewer.querySelectorAll('[data-device]').forEach(function (b) {
-    b.addEventListener('click', function () { device(b.getAttribute('data-device')); });
-  });
-  document.querySelectorAll('[data-site]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return; /* Ctrl/Cmd+clique continua abrindo em outra aba */
-      e.preventDefault();
-      abrir(a.getAttribute('data-site'), a.getAttribute('data-title'), a.hasAttribute('data-demo'));
-    });
+  viewer.querySelectorAll('[data-device]').forEach(function (b) { b.addEventListener('click', function () { device(b.getAttribute('data-device')); }); });
+  document.querySelectorAll('[data-proj]').forEach(function (b) {
+    b.addEventListener('click', function () { abrir(b.getAttribute('data-proj'), b.getAttribute('data-title')); });
   });
 
   /* Animações de entrada (desligadas com "reduzir movimento") */
