@@ -1,6 +1,9 @@
 {
   "buildCommand": "echo static",
   "outputDirectory": "dev/site",
+  "redirects": [
+    { "source": "/adv", "destination": "/adv/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/", "has": [{ "type": "host", "value": "leads.julianunesdesign.com.br" }], "destination": "/leads/index.html" }
   ],
