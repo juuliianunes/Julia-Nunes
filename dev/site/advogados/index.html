@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://julianunesdesign.com.br/advogados/">
 <!-- Em revisão: troque por "index, follow" quando a página for aprovada -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#7d1240">
+<meta name="theme-color" content="#3a0b1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Julia Nunes Web Design">
@@ -31,7 +31,7 @@
 :root{
   --ink:#111111; --ink-2:#6e6e73; --line:#d2d2d7; --line-rosa:#f0e3e6;
   --bg:#ffffff; --bg-soft:#f5f5f7; --bg-rosa:#fdf3f6;
-  --magenta:#c4146a; --bordo:#63172b; --vinho:#4a0d22; --rosa:#f4b6ce; --nevoa:#fbe7ef;
+  --magenta:#7a1d3a; --bordo:#63172b; --vinho:#4a0d22; --rosa:#f4b6ce; --nevoa:#fbe7ef;
   --radius:20px; --radius-lg:28px;
   --sombra:0 30px 60px -44px rgba(74,13,34,.45);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -69,14 +69,17 @@ section{scroll-margin-top:96px}
 .btn:hover .arr{transform:translateX(3px)}
 .btn:active{transform:scale(.98)}
 .btn svg{width:20px;height:20px;flex:none}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{background:var(--magenta);box-shadow:0 12px 30px -10px rgba(196,20,106,.5)}
+.btn-primary{background:var(--magenta);color:#fff}
+.btn-primary:hover{background:var(--vinho);box-shadow:0 12px 30px -10px rgba(74,13,34,.5)}
 .btn-cta{background:var(--magenta);color:#fff}
-.btn-cta:hover{background:var(--bordo);box-shadow:0 12px 30px -10px rgba(196,20,106,.55)}
+.btn-cta:hover{background:var(--vinho);box-shadow:0 12px 30px -10px rgba(74,13,34,.55)}
 .btn-white{background:#fff;color:var(--vinho)}
 .btn-white:hover{background:var(--nevoa)}
 .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.5)}
 .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--magenta);color:var(--magenta)}
+.btn-line svg{width:17px;height:17px}
 .btn-sm{min-height:44px;padding:10px 20px;font-size:15px}
 /* CTA com brilho que passa e seta que chama atenção */
 .btn-anim{position:relative;overflow:hidden;isolation:isolate}
@@ -100,9 +103,9 @@ section{scroll-margin-top:96px}
 @media (max-width:900px){.nav nav{display:none}}
 
 /* ---------- Hero (degradê magenta da home) ---------- */
-.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(135deg,#7d1240 0%,#4a0d22 45%,#b8135f 100%);padding:clamp(120px,12vw,150px) 0 0}
-.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:980px;max-height:980px;background:radial-gradient(closest-side,rgba(244,182,206,.55),rgba(196,20,106,.25) 50%,transparent 72%);z-index:-1}
-.hero::after{content:"";position:absolute;left:-15%;bottom:-35%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(closest-side,rgba(184,19,95,.55),transparent 70%);z-index:-1}
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(135deg,#5e1229 0%,#2e0816 48%,#7a1d3a 100%);padding:clamp(120px,12vw,150px) 0 0}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:980px;max-height:980px;background:radial-gradient(closest-side,rgba(244,182,206,.32),rgba(122,29,58,.25) 50%,transparent 72%);z-index:-1}
+.hero::after{content:"";position:absolute;left:-15%;bottom:-35%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(closest-side,rgba(122,29,58,.6),transparent 70%);z-index:-1}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero__copy{padding-bottom:clamp(64px,8vw,104px)}
 .kicker{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:rgba(255,255,255,.88)}
@@ -138,7 +141,7 @@ section{scroll-margin-top:96px}
 .ux-card small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
 .ux-q{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--bg-soft);font-size:15px}
 .ux-q svg{width:16px;height:16px;color:var(--ink-2);flex:none}
-.ux-res{margin-top:12px;padding:12px 14px;border-radius:12px;box-shadow:0 0 0 2px var(--magenta),0 14px 30px -16px rgba(196,20,106,.6)}
+.ux-res{margin-top:12px;padding:12px 14px;border-radius:12px;box-shadow:0 0 0 2px var(--magenta),0 14px 30px -16px rgba(122,29,58,.6)}
 .ux-res b{display:block;font-size:13px;font-weight:500;color:#1a7f37}
 .ux-res span{display:block;font-size:15px;font-weight:600;color:#1a0dab}
 .ux-me{margin-left:auto;max-width:85%;padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--ink);color:#fff}
@@ -217,7 +220,7 @@ section{scroll-margin-top:96px}
 .feature{padding:28px;display:grid;gap:8px;align-content:start;transition:transform .4s var(--ease),box-shadow .4s}
 .feature:hover{transform:translateY(-4px);box-shadow:0 40px 70px -44px rgba(74,13,34,.6)}
 .feature__k{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bordo)}
-.feature__k::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--nevoa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23c4146a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") no-repeat center}
+.feature__k::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--nevoa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237a1d3a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") no-repeat center}
 .feature h3{font-size:22px;letter-spacing:-.02em;color:var(--magenta)}
 .feature p{font-size:16.5px;color:var(--ink-2)}
 .feature--opt{background:var(--bg-soft);border-style:dashed;box-shadow:none}
@@ -257,7 +260,7 @@ section{scroll-margin-top:96px}
 .faq__item:last-child{border-bottom:0}
 .faq__item summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:600;letter-spacing:-.01em;cursor:pointer;list-style:none}
 .faq__item summary::-webkit-details-marker{display:none}
-.faq__item summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--nevoa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23c4146a' stroke-width='2.6' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") no-repeat center;transition:transform .3s var(--ease)}
+.faq__item summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--nevoa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%237a1d3a' stroke-width='2.6' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") no-repeat center;transition:transform .3s var(--ease)}
 .faq__item[open] summary::after{transform:rotate(45deg)}
 .faq__answer{padding:0 40px 22px 0;color:var(--ink-2);font-size:17px}
 
@@ -274,8 +277,8 @@ section{scroll-margin-top:96px}
 /* ---------- CTA final + rodapé ---------- */
 .final{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:#fff;text-align:center;padding-block:clamp(96px,13vw,168px)}
 .final::before,.final::after{content:"";position:absolute;width:640px;height:640px;border-radius:50%;z-index:-1}
-.final::before{left:-200px;bottom:-320px;background:radial-gradient(closest-side,rgba(196,20,106,.55),transparent 70%)}
-.final::after{right:-220px;bottom:-300px;background:radial-gradient(closest-side,rgba(184,19,95,.35),transparent 70%)}
+.final::before{left:-200px;bottom:-320px;background:radial-gradient(closest-side,rgba(122,29,58,.65),transparent 70%)}
+.final::after{right:-220px;bottom:-300px;background:radial-gradient(closest-side,rgba(99,23,43,.45),transparent 70%)}
 .final__in{display:grid;gap:22px;justify-items:center;max-width:760px;margin-inline:auto}
 .final__kicker{display:inline-flex;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.7)}
 .final__kicker::before,.final__kicker::after{content:"";width:28px;height:1px;background:rgba(255,255,255,.35)}
@@ -482,7 +485,7 @@ body.viewer-aberto{overflow:hidden}
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Equipe com fotos, inscrição na OAB e formação</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Perguntas frequentes e contato pelo WhatsApp</li>
             </ul>
-            <a class="btn btn-cta" href="/adv/" data-site="/adv/" data-title="Vasconcelos &amp; Prado Advogados">Ver o site ao vivo <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="/adv/" data-site="/adv/" data-title="Vasconcelos &amp; Prado Advogados"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
           </div>
         </article>
 
@@ -505,7 +508,7 @@ body.viewer-aberto{overflow:hidden}
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vídeo da edição anterior</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Inscrição em destaque do topo ao fim da página</li>
             </ul>
-            <a class="btn btn-cta" href="/acelerador/" data-site="/acelerador/" data-demo data-title="Acelerador da Advocacia Bancária">Ver o site ao vivo <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="/acelerador/" data-site="/acelerador/" data-demo data-title="Acelerador da Advocacia Bancária"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
           </div>
         </article>
 
@@ -528,7 +531,7 @@ body.viewer-aberto{overflow:hidden}
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Apresentação de cada formação incluída</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Data e horário da live sempre visíveis</li>
             </ul>
-            <a class="btn btn-cta" href="/black-friday/" data-site="/black-friday/" data-demo data-title="Black Friday Infinita">Ver o site ao vivo <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="/black-friday/" data-site="/black-friday/" data-demo data-title="Black Friday Infinita"><svg aria-hidden="true"><use href="#i-abrir"/></svg> Ver o site ao vivo</a>
           </div>
         </article>
       </div>
